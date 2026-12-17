@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TucheTech – Consultoria em BI e Dados</title>
-<meta name="description" content="Consultoria em BI e dados em Cuiabá – MT. Diagnóstico, engenharia de dados, dashboards em Power BI, Qlik Sense e Superset, e monitoramento em tempo real.">
+<title>TucheTech | Dados, Automação e Software sob Medida</title>
+<meta name="description" content="Dashboards, automações e aplicativos sob medida para empresas que querem sair da planilha, do retrabalho e do achismo. Atendimento online em todo o Brasil. Peça um diagnóstico gratuito.">
 <meta name="theme-color" content="#0A0F1A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="TucheTech – Consultoria em BI e Dados">
-<meta property="og:description" content="Transforme seus dados em decisões, em tempo real. Do diagnóstico ao painel no ar.">
+<meta property="og:title" content="TucheTech | Dados, Automação e Software sob Medida">
+<meta property="og:description" content="Dashboards, automações e aplicativos sob medida. Atendimento online em todo o Brasil. Peça um diagnóstico gratuito.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230A0F1A'/%3E%3Crect x='5' y='12' width='3.5' height='7' rx='.5' fill='%2334D3B4'/%3E%3Crect x='10.25' y='8' width='3.5' height='11' rx='.5' fill='%2334D3B4'/%3E%3Crect x='15.5' y='4' width='3.5' height='15' rx='.5' fill='%2334D3B4'/%3E%3C/svg%3E">
 <script src="./vendor/react.js"></script>
 <script src="./vendor/react-dom.js"></script>
@@ -23,58 +23,99 @@
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#0A0F1A}
-section[id]{scroll-margin-top:88px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+section[id]{scroll-margin-top:80px}
 a{color:#34D3B4}a:hover{color:#6EE7CF}
+.sg{font-family:'Space Grotesk',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:104px 24px;box-sizing:border-box}
+.alt{background:#0D1420;border-top:1px solid #1F2A3C}
+.eyebrow{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#34D3B4}
+.h2{margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.15;letter-spacing:-0.01em;max-width:800px}
+.lead{margin:0 0 48px;font-size:19px;color:#A3B0C2;max-width:700px}
+.muted{color:#A3B0C2}
+.grid{display:grid;gap:20px}
+.g220{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.g260{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.g300{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.card{background:#111827;border:1px solid #1F2A3C;border-radius:14px;padding:28px;box-sizing:border-box}
+.card.hl{background:#12251F;border-color:#34D3B4}
+.card.hl .muted{color:#C3CDDA}
+.h3{margin:16px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:10px;min-height:48px;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.btn-p{background:#34D3B4;color:#06231D}
+.btn-p:hover{background:#6EE7CF;color:#06231D}
+.btn-g{color:#E8EEF6;border:1px solid #2E3C52}
+.btn-g:hover{border-color:#34D3B4;color:#E8EEF6}
+.btn-wa{background:#25D366;color:#06231D;font-size:18px;padding:16px 32px;border-radius:12px;min-height:56px}
+.btn-wa:hover{background:#4BE083;color:#06231D}
+.navlinks a.nl{color:#A3B0C2;text-decoration:none}
+.navlinks a.nl:hover{color:#E8EEF6}
+.check{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.check li{position:relative;padding-left:24px;color:#C3CDDA}
+.check li::before{content:'';position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid #34D3B4;border-bottom:2px solid #34D3B4;transform:rotate(-45deg)}
+.pill{border:1px solid #2E3C52;border-radius:999px;padding:10px 20px;font-weight:500}
+.faq details{border-bottom:1px solid #1F2A3C;padding:22px 0}
+.faq summary{cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.faq details p{margin:12px 0 0;color:#A3B0C2}
+.foot a{color:#A3B0C2;text-decoration:none}
+.foot a:hover{color:#E8EEF6}
 @keyframes ttpulse{0%{box-shadow:0 0 0 0 rgba(245,165,36,.6)}70%{box-shadow:0 0 0 10px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
 @keyframes ttgrow{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1)}}
+@media (max-width:960px){.navlinks a.nl{display:none}}
+@media (max-width:640px){.wrap{padding:72px 20px}.lead{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
 <div style="background: #0A0F1A; color: #E8EEF6; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
 
 <!-- NAV -->
 <header style="position: sticky; top: 0; z-index: 100; background: rgba(10, 15, 26, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #1F2A3C">
-<nav aria-label="Principal" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E8EEF6; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">
+<nav aria-label="Principal" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#topo" class="sg" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E8EEF6; font-weight: 700; font-size: 22px">
 <span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 22px"><span style="width: 5px; height: 10px; background: #34D3B4; border-radius: 1px"></span><span style="width: 5px; height: 16px; background: #34D3B4; border-radius: 1px"></span><span style="width: 5px; height: 22px; background: #34D3B4; border-radius: 1px"></span></span>
 TucheTech
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px">
-<a href="#servicos" style="color: #A3B0C2; text-decoration: none">Serviços</a>
-<a href="#metodo" style="color: #A3B0C2; text-decoration: none">Como funciona</a>
-<a href="#faq" style="color: #A3B0C2; text-decoration: none">Dúvidas</a>
-<a href="#contato" style="background: #34D3B4; color: #06231D; font-weight: 600; text-decoration: none; padding: 10px 18px; border-radius: 8px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Fale com a gente</a>
+<div class="navlinks" style="display: flex; align-items: center; gap: 22px; font-size: 15px">
+<a class="nl" href="#topo">Início</a>
+<a class="nl" href="#problema">O problema</a>
+<a class="nl" href="#solucoes">Soluções</a>
+<a class="nl" href="#metodo">Como funciona</a>
+<a class="nl" href="#experiencia">Experiência</a>
+<a class="nl" href="#formatos">Formatos</a>
+<a class="nl" href="#faq">Dúvidas</a>
+<a class="btn btn-p" href="#contato" style="padding: 10px 18px; min-height: 44px; border-radius: 8px; font-size: 15px; white-space: nowrap">Diagnóstico gratuito</a>
 </div>
 </nav>
 </header>
 
-<!-- 1. HERO -->
-<section id="topo" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 460px; min-width: 0">
+<!-- 1. PRIMEIRA TELA -->
+<section id="topo" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; box-sizing: border-box">
+<div style="flex: 1 1 480px; min-width: 0">
 <p style="margin: 0 0 20px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #A3B0C2; border: 1px solid #1F2A3C; border-radius: 999px; padding: 6px 14px">
-<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524; animation: ttpulse 2s infinite"></span>
-Consultoria em BI e Dados · Cuiabá – MT
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #F5A524; animation: ttpulse 2s infinite"></span>
+Dados, automação e software sob medida · Atendimento online em todo o Brasil
 </p>
-<h1 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5.2vw, 64px); line-height: 1.05; letter-spacing: -0.02em">Transforme seus dados em decisões, <span style="color: #34D3B4">em tempo real.</span></h1>
-<p style="margin: 0 0 36px; font-size: 20px; color: #A3B0C2; max-width: 540px">A TucheTech estrutura, desenvolve e monitora soluções de BI e dados, do diagnóstico ao painel no ar.</p>
+<h1 class="sg" style="margin: 0 0 24px; font-weight: 700; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.07; letter-spacing: -0.02em">Transforme dados e processos em decisões e ferramentas <span style="color: #34D3B4">que sua equipe realmente usa.</span></h1>
+<p style="margin: 0 0 36px; font-size: 20px; color: #A3B0C2; max-width: 580px">A TucheTech cria dashboards, automações e aplicativos sob medida para empresas que querem sair da planilha, do retrabalho e do achismo, sem trocar tudo de uma vez.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#contato" style="background: #34D3B4; color: #06231D; font-weight: 600; text-decoration: none; padding: 14px 26px; border-radius: 10px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar diagnóstico gratuito</a>
-<a href="#metodo" style="color: #E8EEF6; font-weight: 600; text-decoration: none; padding: 14px 26px; border-radius: 10px; border: 1px solid #2E3C52; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ver como funciona</a>
+<a class="btn btn-p" href="#contato">Pedir diagnóstico gratuito</a>
+<a class="btn btn-g" href="#solucoes">Ver soluções</a>
 </div>
+<p style="margin: 18px 0 0; font-size: 15px; color: #8593A8">Conversa inicial sem compromisso para entender o problema e indicar o primeiro passo.</p>
 </div>
 
-<!-- dashboard mockup -->
-<div role="img" aria-label="Ilustração de um painel de indicadores atualizando ao vivo" style="flex: 1 1 440px; min-width: 0; background: #111827; border: 1px solid #1F2A3C; border-radius: 16px; padding: 22px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px">Painel executivo</span>
+<!-- painel ilustrativo -->
+<div role="img" aria-label="Ilustração de um painel executivo com vendas, operação e metas atualizando ao vivo" style="flex: 1 1 420px; min-width: 0; background: #111827; border: 1px solid #1F2A3C; border-radius: 16px; padding: 22px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px">
+<span class="sg" style="font-weight: 600; font-size: 15px">Painel executivo ao vivo</span>
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #F5A524; letter-spacing: .08em"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524; animation: ttpulse 2s infinite"></span>AO VIVO</span>
 </div>
+<p style="margin: 0 0 16px; font-size: 13px; color: #8593A8">Vendas, operação e metas atualizados automaticamente.</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px">
-<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 14px"><div style="height: 8px; width: 60%; background: #2E3C52; border-radius: 4px; margin-bottom: 12px"></div><div style="height: 18px; width: 75%; background: #34D3B4; border-radius: 4px"></div></div>
-<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 14px"><div style="height: 8px; width: 50%; background: #2E3C52; border-radius: 4px; margin-bottom: 12px"></div><div style="height: 18px; width: 65%; background: #E8EEF6; border-radius: 4px"></div></div>
-<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 14px"><div style="height: 8px; width: 70%; background: #2E3C52; border-radius: 4px; margin-bottom: 12px"></div><div style="height: 18px; width: 55%; background: #F5A524; border-radius: 4px"></div></div>
+<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #8593A8; margin-bottom: 8px">Vendas</div><div style="height: 18px; width: 75%; background: #34D3B4; border-radius: 4px"></div></div>
+<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #8593A8; margin-bottom: 8px">Operação</div><div style="height: 18px; width: 65%; background: #E8EEF6; border-radius: 4px"></div></div>
+<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 14px"><div style="font-size: 12px; color: #8593A8; margin-bottom: 8px">Metas</div><div style="height: 18px; width: 55%; background: #F5A524; border-radius: 4px"></div></div>
 </div>
-<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 18px 18px 12px; display: flex; align-items: flex-end; gap: 10px; height: 180px; box-sizing: border-box">
+<div style="background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 18px 18px 12px; display: flex; align-items: flex-end; gap: 10px; height: 170px; box-sizing: border-box">
 <div style="flex: 1; height: 42%; background: #1E4D47; border-radius: 4px 4px 0 0; transform-origin: bottom; animation: ttgrow 3.2s ease-in-out infinite"></div>
 <div style="flex: 1; height: 58%; background: #1E4D47; border-radius: 4px 4px 0 0; transform-origin: bottom; animation: ttgrow 2.8s ease-in-out infinite"></div>
 <div style="flex: 1; height: 50%; background: #1E4D47; border-radius: 4px 4px 0 0; transform-origin: bottom; animation: ttgrow 3.6s ease-in-out infinite"></div>
@@ -83,247 +124,356 @@ Consultoria em BI e Dados · Cuiabá – MT
 <div style="flex: 1; height: 84%; background: #1E4D47; border-radius: 4px 4px 0 0; transform-origin: bottom; animation: ttgrow 2.6s ease-in-out infinite"></div>
 <div style="flex: 1; height: 96%; background: #34D3B4; border-radius: 4px 4px 0 0; transform-origin: bottom; animation: ttgrow 2.2s ease-in-out infinite"></div>
 </div>
-<div style="display: flex; gap: 12px; margin-top: 14px">
-<div style="flex: 1; background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524"></span><span style="font-size: 13px; color: #A3B0C2">Alerta: indicador fora da meta</span></div>
+<div style="margin-top: 14px; background: #0A0F1A; border: 1px solid #1F2A3C; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #F5A524"></span><span style="font-size: 13px; color: #A3B0C2">Alerta: indicador fora da meta.</span></div>
+</div>
+</section>
+
+<!-- 2. O PROBLEMA -->
+<section id="problema" class="alt">
+<div class="wrap">
+<p class="eyebrow">O problema</p>
+<h2 class="h2">Sua empresa tem dados e processos. Mas tem controle?</h2>
+<p class="lead">Quando a informação vive espalhada e o processo depende de esforço manual, a gestão perde tempo, confiança e oportunidade de agir.</p>
+<div class="grid g260">
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">Relatórios montados à mão em planilhas, toda semana.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 12h6M7 17h10"></path><path d="M19 10l2 2-2 2"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">Cada área tem um número diferente para o mesmo indicador.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">A informação chega tarde demais para agir.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="7" cy="6" rx="4" ry="2"></ellipse><path d="M3 6v5c0 1.1 1.8 2 4 2"></path><ellipse cx="17" cy="15" rx="4" ry="2"></ellipse><path d="M13 15v4c0 1.1 1.8 2 4 2s4-.9 4-2v-4"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">Dados espalhados em sistemas que não conversam entre si.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<p style="margin: 14px 0 0; font-weight: 500">Equipe em campo trabalhando por mensagens, fotos e anotações soltas.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M12 12v4M12 19h.01"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">Controles importantes dependem de uma planilha compartilhada.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4V7z"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">O software pronto não encaixa na operação e cria retrabalho.</p>
+</div>
+<div class="card" style="padding: 24px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+<p style="margin: 14px 0 0; font-weight: 500">Horas da equipe são gastas copiando dados de um lugar para outro.</p>
+</div>
+</div>
+<div style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px">
+<p style="margin: 0; font-size: 19px; max-width: 720px">Se você reconheceu sua empresa em alguma dessas situações, o primeiro passo não é comprar outra ferramenta. <span style="color: #34D3B4">É entender onde está o gargalo.</span></p>
+<a class="btn btn-p" href="#contato">Quero mapear meu gargalo</a>
 </div>
 </div>
 </section>
 
-<!-- 2. PROBLEMA -->
-<section style="border-top: 1px solid #1F2A3C; background: #0D1420">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">O PROBLEMA</p>
-<h2 style="margin: 0 0 48px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.01em; max-width: 720px">Sua empresa tem dados. Mas tem respostas?</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 28px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18"></path></svg>
-<p style="margin: 16px 0 0; font-size: 18px; font-weight: 500">Relatórios montados à mão em planilhas, toda semana</p>
-</div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 28px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 12h6M7 17h10"></path><path d="M19 10l2 2-2 2"></path></svg>
-<p style="margin: 16px 0 0; font-size: 18px; font-weight: 500">Cada área tem um número diferente para o mesmo indicador</p>
-</div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 28px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<p style="margin: 16px 0 0; font-size: 18px; font-weight: 500">A informação chega tarde demais para agir</p>
-</div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 28px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="7" cy="6" rx="4" ry="2"></ellipse><path d="M3 6v5c0 1.1 1.8 2 4 2"></path><ellipse cx="17" cy="15" rx="4" ry="2"></ellipse><path d="M13 15v4c0 1.1 1.8 2 4 2s4-.9 4-2v-4"></path></svg>
-<p style="margin: 16px 0 0; font-size: 18px; font-weight: 500">Dados espalhados em sistemas que não conversam entre si</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 3. SERVIÇOS -->
-<section id="servicos" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">SERVIÇOS</p>
-<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.01em">Do dado bruto ao painel ao vivo</h2>
-<p style="margin: 0 0 48px; font-size: 19px; color: #A3B0C2; max-width: 640px">A TucheTech cuida do ciclo completo, então você não precisa juntar vários fornecedores.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 30px">
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
-<h3 style="margin: 18px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Diagnóstico e entendimento</h3>
-<p style="margin: 0; color: #A3B0C2">Mapeamento do negócio, das fontes de dados e dos indicadores que importam.</p>
-</div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 30px">
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg>
-<h3 style="margin: 18px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Estrutura e engenharia de dados</h3>
-<p style="margin: 0; color: #A3B0C2">Data Warehouse, pipelines de ETL e integração entre sistemas: ERP, bancos e APIs.</p>
-</div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 30px">
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>
-<h3 style="margin: 18px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Planejamento de indicadores</h3>
-<p style="margin: 0; color: #A3B0C2">Definição de KPIs, regras de negócio e governança dos dados.</p>
-</div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 30px">
+<!-- 3. SOLUÇÕES -->
+<section id="solucoes">
+<div class="wrap">
+<p class="eyebrow">Soluções</p>
+<h2 class="h2">Do dado bagunçado à ferramenta de trabalho</h2>
+<p class="lead">A TucheTech cuida do caminho completo, da coleta da informação à decisão. Você não precisa juntar vários fornecedores nem adaptar sua empresa a uma solução genérica.</p>
+<div class="grid g300">
+<div class="card" style="padding: 32px">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>
-<h3 style="margin: 18px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Dashboards e BI</h3>
-<p style="margin: 0; color: #A3B0C2">Painéis executivos e operacionais em Power BI, Qlik Sense ou Superset.</p>
+<p style="margin: 16px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .1em; color: #8593A8">PILAR 1</p>
+<h3 class="h3" style="margin-top: 4px">BI e Dados</h3>
+<p style="margin: 0 0 10px; font-weight: 600; color: #34D3B4">Enxergue a empresa com números confiáveis.</p>
+<p class="muted" style="margin: 0">Dashboards executivos e operacionais, indicadores bem definidos, engenharia de dados e monitoramento em tempo real para decidir com informação atualizada.</p>
+<ul class="check">
+<li>Painéis de vendas, financeiro, operação e metas.</li>
+<li>Integração de ERP, bancos de dados, planilhas e APIs.</li>
+<li>Alertas automáticos quando um indicador sai da meta.</li>
+<li>Organização e tratamento dos dados antes do dashboard.</li>
+</ul>
 </div>
-<div style="background: #12251F; border: 1px solid #34D3B4; border-radius: 14px; padding: 30px">
-<div style="display: flex; align-items: center; justify-content: space-between">
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
-<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #F5A524; letter-spacing: .08em"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524; animation: ttpulse 2s infinite"></span>DESTAQUE</span>
+<div class="card" style="padding: 32px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2"></path><path d="M3 12A9 9 0 0 1 18.5 5.8"></path><path d="M19 2v4h-4"></path><path d="M5 22v-4h4"></path></svg>
+<p style="margin: 16px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .1em; color: #8593A8">PILAR 2</p>
+<h3 class="h3" style="margin-top: 4px">Automação de Processos</h3>
+<p style="margin: 0 0 10px; font-weight: 600; color: #34D3B4">Elimine tarefas repetitivas e retrabalho.</p>
+<p class="muted" style="margin: 0">Automatizamos fluxos que hoje dependem de copiar, colar, conferir e enviar informações manualmente, conectando sistemas e fazendo os dados circularem sozinhos.</p>
+<ul class="check">
+<li>Relatórios que chegam prontos para a gestão.</li>
+<li>Integrações entre sistemas que não conversam.</li>
+<li>Alertas e notificações automáticas.</li>
+<li>Coleta, limpeza e consolidação automática de dados.</li>
+</ul>
 </div>
-<h3 style="margin: 18px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Monitoramento em tempo real</h3>
-<p style="margin: 0; color: #C3CDDA">Painéis ao vivo e alertas automáticos para agir no momento certo.</p>
+<div class="card hl" style="padding: 32px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path><path d="M9.5 8.5L8 10l1.5 1.5M14.5 8.5L16 10l-1.5 1.5"></path></svg>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #F5A524; letter-spacing: .08em"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5A524; animation: ttpulse 2s infinite"></span>NOVO</span>
 </div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 30px">
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#34D3B4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg>
-<h3 style="margin: 18px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Análise preditiva e IA</h3>
-<p style="margin: 0; color: #A3B0C2">Modelos de machine learning para previsão, risco e detecção de anomalias.</p>
+<p style="margin: 16px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .1em; color: #8593A8">PILAR 3</p>
+<h3 class="h3" style="margin-top: 4px">Software e Apps sob Medida</h3>
+<p style="margin: 0 0 10px; font-weight: 600; color: #34D3B4">Uma ferramenta feita para o seu processo.</p>
+<p class="muted" style="margin: 0">Desenvolvemos sistemas e aplicativos para demandas específicas que nenhum software pronto resolve bem, começando por uma versão enxuta e evolutiva.</p>
+<ul class="check">
+<li>Ordens de serviço e vistorias com foto.</li>
+<li>Coleta de dados em campo.</li>
+<li>Portal do cliente para pedidos, documentos e atendimentos.</li>
+<li>Controles de estoque, frota, apontamento e agendamento.</li>
+</ul>
+</div>
+</div>
+
+<div style="margin-top: 40px; border: 1px solid #1F2A3C; border-radius: 16px; padding: 36px 32px; background: linear-gradient(135deg, #12251F 0%, #111827 70%); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="sg" style="margin: 0 0 12px; font-weight: 700; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2">O app coleta. A automação organiza. <span style="color: #34D3B4">O BI mostra.</span></p>
+<p class="muted" style="margin: 0; max-width: 680px">Esse é o diferencial da TucheTech: a ferramenta que a equipe usa no dia a dia já nasce conectada aos indicadores que a gestão acompanha.</p>
+</div>
+<a class="btn btn-p" href="#contato">Conversar sobre minha demanda</a>
 </div>
 </div>
 </section>
 
-<!-- 4. MÉTODO -->
-<section id="metodo" style="border-top: 1px solid #1F2A3C; background: #0D1420">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">COMO FUNCIONA</p>
-<h2 style="margin: 0 0 56px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.01em">Cinco etapas, entregas a cada fase</h2>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<!-- 4. EXEMPLOS PRÁTICOS -->
+<section id="exemplos" class="alt">
+<div class="wrap">
+<p class="eyebrow">Exemplos práticos</p>
+<h2 class="h2" style="margin-bottom: 48px">Quando a TucheTech pode ajudar?</h2>
+<div class="grid g300">
+<div class="card"><h3 class="h3" style="margin-top: 0">O relatório não bate</h3><p class="muted" style="margin: 0">Organizamos as fontes, as regras e os indicadores para a empresa confiar nos números.</p></div>
+<div class="card"><h3 class="h3" style="margin-top: 0">A equipe perde tempo com planilha</h3><p class="muted" style="margin: 0">Automatizamos a coleta e a consolidação das informações.</p></div>
+<div class="card"><h3 class="h3" style="margin-top: 0">A operação em campo é difícil de controlar</h3><p class="muted" style="margin: 0">Criamos um aplicativo para registrar atividades, fotos e ocorrências no local.</p></div>
+<div class="card"><h3 class="h3" style="margin-top: 0">O cliente pede informação toda hora</h3><p class="muted" style="margin: 0">Desenvolvemos um portal para ele acompanhar pedidos, documentos ou atendimentos.</p></div>
+<div class="card"><h3 class="h3" style="margin-top: 0">O sistema atual não resolve</h3><p class="muted" style="margin: 0">Construímos a parte que falta, integrada ao que a empresa já usa.</p></div>
+<div class="card"><h3 class="h3" style="margin-top: 0">A gestão decide tarde</h3><p class="muted" style="margin: 0">Criamos painéis e alertas para acompanhar a operação em tempo real.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5. COMO FUNCIONA -->
+<section id="metodo">
+<div class="wrap">
+<p class="eyebrow">Como funciona</p>
+<h2 class="h2">Comece pequeno. Valide. Depois evolua.</h2>
+<p class="lead">Nada de projeto gigante sem retorno. Trabalhamos em etapas, com entregas e validações ao longo do caminho.</p>
+<ol class="grid g220" style="list-style: none; margin: 0; padding: 0">
 <li style="border-top: 3px solid #34D3B4; padding-top: 22px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #34D3B4">01</span>
-<h3 style="margin: 8px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Entender</h3>
-<p style="margin: 0; color: #A3B0C2; font-size: 16px">Reunião de imersão no negócio e nas dores.</p>
+<span class="sg" style="font-size: 15px; font-weight: 600; color: #34D3B4">01</span>
+<h3 class="h3" style="margin-top: 8px">Entender</h3>
+<p class="muted" style="margin: 0; font-size: 16px">Conversa de diagnóstico para conhecer o negócio, os dados, os processos e a principal dor.</p>
 </li>
 <li style="border-top: 3px solid #34D3B4; padding-top: 22px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #34D3B4">02</span>
-<h3 style="margin: 8px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Estruturar</h3>
-<p style="margin: 0; color: #A3B0C2; font-size: 16px">Organização das fontes e modelagem dos dados.</p>
+<span class="sg" style="font-size: 15px; font-weight: 600; color: #34D3B4">02</span>
+<h3 class="h3" style="margin-top: 8px">Desenhar</h3>
+<p class="muted" style="margin: 0; font-size: 16px">Definição da solução mais simples que resolve o problema: dashboard, automação, aplicativo ou uma combinação deles.</p>
 </li>
 <li style="border-top: 3px solid #34D3B4; padding-top: 22px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #34D3B4">03</span>
-<h3 style="margin: 8px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Planejar</h3>
-<p style="margin: 0; color: #A3B0C2; font-size: 16px">Definição dos indicadores e do layout dos painéis.</p>
+<span class="sg" style="font-size: 15px; font-weight: 600; color: #34D3B4">03</span>
+<h3 class="h3" style="margin-top: 8px">Construir</h3>
+<p class="muted" style="margin: 0; font-size: 16px">Desenvolvimento em entregas pequenas, com acompanhamento e ajustes durante o processo.</p>
 </li>
 <li style="border-top: 3px solid #34D3B4; padding-top: 22px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #34D3B4">04</span>
-<h3 style="margin: 8px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Desenvolver</h3>
-<p style="margin: 0; color: #A3B0C2; font-size: 16px">Entregas por etapas, com validação a cada fase (método ágil).</p>
+<span class="sg" style="font-size: 15px; font-weight: 600; color: #34D3B4">04</span>
+<h3 class="h3" style="margin-top: 8px">Validar</h3>
+<p class="muted" style="margin: 0; font-size: 16px">Teste com quem vai usar no dia a dia, para garantir que a ferramenta funciona na prática, não só na apresentação.</p>
 </li>
 <li style="border-top: 3px solid #F5A524; padding-top: 22px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #F5A524">05</span>
-<h3 style="margin: 8px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Monitorar e evoluir</h3>
-<p style="margin: 0; color: #A3B0C2; font-size: 16px">Painéis em produção, alertas e suporte contínuo.</p>
+<span class="sg" style="font-size: 15px; font-weight: 600; color: #F5A524">05</span>
+<h3 class="h3" style="margin-top: 8px">Monitorar e evoluir</h3>
+<p class="muted" style="margin: 0; font-size: 16px">Suporte, melhorias e novos indicadores ou funções conforme a empresa cresce e novas demandas aparecem.</p>
 </li>
 </ol>
+<p style="margin: 44px 0 0; font-size: 19px; font-weight: 500">Você sabe o que será entregue em cada etapa <span style="color: #34D3B4">antes de avançar para a próxima.</span></p>
 </div>
 </section>
 
-<!-- 5. EXPERIÊNCIA -->
-<section style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">EXPERIÊNCIA</p>
-<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.01em">Testado em ambientes reais</h2>
-<p style="margin: 0 0 40px; max-width: 760px; font-size: 19px; color: #A3B0C2">Experiência em operações de grande volume de dados, do agronegócio ao setor público, aplicada à realidade de empresas de qualquer porte.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 200px; border: 1px solid #1F2A3C; border-radius: 14px; padding: 26px 28px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #34D3B4; line-height: 1.1">8+ anos</div>
-<div style="color: #A3B0C2; margin-top: 6px">trabalhando com dados</div>
+<!-- 6. EXPERIÊNCIA -->
+<section id="experiencia" class="alt">
+<div class="wrap">
+<p class="eyebrow">Experiência</p>
+<h2 class="h2">Experiência real com dados, aplicada à sua empresa</h2>
+<p class="lead">A TucheTech é conduzida por Sheila, profissional com mais de 8 anos de experiência trabalhando com dados em operações de grande volume, do agronegócio ao setor público. Essa experiência agora é aplicada também ao desenvolvimento de automações e softwares sob medida para empresas de qualquer porte.</p>
+<div class="grid g220">
+<div class="card">
+<div class="sg" style="font-size: clamp(30px, 3vw, 38px); font-weight: 700; color: #34D3B4; line-height: 1.1">8+ anos</div>
+<div class="muted" style="margin-top: 6px">trabalhando com dados</div>
 </div>
-<div style="flex: 1 1 200px; border: 1px solid #1F2A3C; border-radius: 14px; padding: 26px 28px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #34D3B4; line-height: 1.1">Qualquer porte</div>
-<div style="color: #A3B0C2; margin-top: 6px">da pequena empresa à grande operação</div>
+<div class="card">
+<div class="sg" style="font-size: clamp(30px, 3vw, 38px); font-weight: 700; color: #34D3B4; line-height: 1.1">MBA</div>
+<div class="muted" style="margin-top: 6px">em Data Science pela USP/ESALQ</div>
 </div>
-<div style="flex: 1 1 200px; border: 1px solid #1F2A3C; border-radius: 14px; padding: 26px 28px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #34D3B4; line-height: 1.1">MBA</div>
-<div style="color: #A3B0C2; margin-top: 6px">Data Science – USP/ESALQ</div>
+<div class="card">
+<div class="sg" style="font-size: clamp(30px, 3vw, 38px); font-weight: 700; color: #34D3B4; line-height: 1.1">Qualquer porte</div>
+<div class="muted" style="margin-top: 6px">da pequena empresa à grande operação</div>
 </div>
+<div class="card">
+<div class="sg" style="font-size: clamp(30px, 3vw, 38px); font-weight: 700; color: #34D3B4; line-height: 1.1">Online</div>
+<div class="muted" style="margin-top: 6px">atendimento para empresas de todo o Brasil</div>
+</div>
+</div>
+<figure style="margin: 32px 0 0; border-left: 3px solid #34D3B4; padding: 4px 0 4px 24px; max-width: 760px">
+<blockquote style="margin: 0; font-size: 20px; line-height: 1.5">Olá, eu sou a Sheila. Ajudo empresas a transformar dados e processos confusos em dashboards, automações e ferramentas que facilitam a gestão e o trabalho da equipe.</blockquote>
+<figcaption style="margin-top: 12px; font-size: 15px; color: #8593A8">Sheila · Fundadora da TucheTech</figcaption>
+</figure>
 </div>
 </section>
 
-<!-- 6. TECNOLOGIAS -->
-<section style="border-top: 1px solid #1F2A3C; background: #0D1420">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; text-align: center">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">TECNOLOGIAS</p>
-<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3vw, 36px); line-height: 1.2">A ferramenta certa para o seu cenário</h2>
-<p style="margin: 0 auto 40px; color: #A3B0C2; max-width: 560px">Inclusive a que você já tem.</p>
+<!-- 7. TECNOLOGIAS -->
+<section id="tecnologias">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 88px; text-align: center">
+<p class="eyebrow">Tecnologias</p>
+<h2 class="h2" style="margin-left: auto; margin-right: auto; font-size: clamp(28px, 3vw, 36px)">A ferramenta certa para o seu cenário</h2>
+<p class="muted" style="margin: 0 auto 40px; max-width: 620px">Inclusive a que você já tem. A tecnologia é escolhida pelo problema, pelo custo de manutenção e pela facilidade de uso da equipe, não por modismo.</p>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Power BI</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Qlik Sense</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Apache Superset</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Python</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">SQL Server</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">PostgreSQL</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Oracle</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">MongoDB</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Apache Spark</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Apache Airflow</li>
-<li style="border: 1px solid #2E3C52; border-radius: 999px; padding: 10px 20px; font-weight: 500">Git</li>
+<li class="pill">Power BI</li>
+<li class="pill">Qlik Sense</li>
+<li class="pill">Apache Superset</li>
+<li class="pill">Python</li>
+<li class="pill">SQL Server</li>
+<li class="pill">PostgreSQL</li>
+<li class="pill">Oracle</li>
+<li class="pill">MongoDB</li>
+<li class="pill">Apache Spark</li>
+<li class="pill">Apache Airflow</li>
+<li class="pill">Git</li>
 </ul>
-<p style="margin: 28px 0 0; font-size: 14px; color: #8593A8">[Designer: trocar os nomes pelos logos oficiais]</p>
 </div>
 </section>
 
 <!-- 8. FORMATOS -->
-<section style="border-top: 1px solid #1F2A3C; background: #0D1420">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">FORMATOS DE CONTRATAÇÃO</p>
-<h2 style="margin: 0 0 48px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15">Escolha o tamanho do projeto</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Projeto fechado</h3>
-<p style="margin: 0; color: #A3B0C2; flex-grow: 1">Um dashboard ou estrutura com escopo definido.</p>
-<p style="margin: 8px 0 0; font-weight: 600">Sob consulta</p>
+<section id="formatos" class="alt">
+<div class="wrap">
+<p class="eyebrow">Formatos de contratação</p>
+<h2 class="h2">Escolha o tamanho do primeiro passo</h2>
+<p class="lead">Projetos com escopo claro e possibilidade de evolução. Valores sob consulta, definidos depois do diagnóstico.</p>
+<div class="grid g300">
+<div class="card hl" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #06231D; background: #34D3B4; border-radius: 999px; padding: 4px 10px">GRATUITO</span>
+<h3 class="h3" style="margin: 0">Diagnóstico gratuito</h3>
+<p class="muted" style="margin: 0; flex-grow: 1">Conversa inicial para entender dados, processos e prioridades, e indicar o caminho mais simples para começar.</p>
+<a class="btn btn-p" href="#contato" style="align-self: flex-start; margin-top: 8px">Pedir diagnóstico</a>
 </div>
-<div style="background: #12251F; border: 1px solid #34D3B4; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Implantação completa de BI</h3>
-<p style="margin: 0; color: #C3CDDA; flex-grow: 1">Do zero até os painéis em produção.</p>
-<p style="margin: 8px 0 0; font-weight: 600">Sob consulta</p>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h3 class="h3" style="margin: 0">Sprint de BI</h3>
+<p class="muted" style="margin: 0; flex-grow: 1">Um dashboard, uma fonte de dados ou um conjunto de indicadores resolvido com escopo fechado.</p>
+<p style="margin: 8px 0 0; font-size: 15px"><strong style="color: #34D3B4">Ideal para:</strong> quem precisa de uma primeira entrega rápida e visível.</p>
 </div>
-<div style="background: #111827; border: 1px solid #1F2A3C; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Sustentação mensal</h3>
-<p style="margin: 0; color: #A3B0C2; flex-grow: 1">Monitoramento, ajustes e novos indicadores.</p>
-<p style="margin: 8px 0 0; font-weight: 600">Sob consulta</p>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h3 class="h3" style="margin: 0">Automação pontual</h3>
+<p class="muted" style="margin: 0; flex-grow: 1">Um fluxo manual eliminado de ponta a ponta, com integração e regras definidas.</p>
+<p style="margin: 8px 0 0; font-size: 15px"><strong style="color: #34D3B4">Ideal para:</strong> quem perde horas com tarefas repetitivas e retrabalho.</p>
 </div>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h3 class="h3" style="margin: 0">MVP de software</h3>
+<p class="muted" style="margin: 0; flex-grow: 1">Primeira versão enxuta e usável de um sistema ou aplicativo sob medida, para validar com a equipe antes de investir mais.</p>
+<p style="margin: 8px 0 0; font-size: 15px"><strong style="color: #34D3B4">Ideal para:</strong> demandas específicas que software pronto não resolve bem.</p>
+</div>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h3 class="h3" style="margin: 0">Evolução e suporte mensal</h3>
+<p class="muted" style="margin: 0; flex-grow: 1">Monitoramento, manutenção, ajustes, novos indicadores e melhorias contínuas.</p>
+<p style="margin: 8px 0 0; font-size: 15px"><strong style="color: #34D3B4">Ideal para:</strong> quem quer manter a solução viva e evoluindo com a empresa.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9. DÚVIDAS -->
+<section id="faq">
+<div class="wrap" style="max-width: 880px">
+<p class="eyebrow">Dúvidas frequentes</p>
+<h2 class="h2" style="margin-bottom: 40px">Perguntas frequentes</h2>
+<div class="faq" style="border-top: 1px solid #1F2A3C">
+<details>
+<summary>Preciso já ter alguma ferramenta de BI?</summary>
+<p>Não. Se você já usa Power BI, Qlik Sense ou outra ferramenta, aproveitamos o que existe. Se ainda não usa, ajudamos a escolher a opção que faz sentido para o seu cenário e orçamento.</p>
+</details>
+<details>
+<summary>Vocês desenvolvem aplicativos e sistemas sob medida?</summary>
+<p>Sim. Desenvolvemos soluções para demandas específicas da operação, como ordens de serviço, vistorias, coleta em campo, portais e controles internos. Começamos por uma versão enxuta, validamos com a equipe e evoluímos conforme a necessidade.</p>
+</details>
+<details>
+<summary>Preciso trocar o sistema que minha empresa já usa?</summary>
+<p>Na maioria dos casos, não. A proposta é integrar com o ERP e as ferramentas existentes, ou construir apenas a parte que falta, sem interromper a operação.</p>
+</details>
+<details>
+<summary>O aplicativo pode alimentar meu dashboard?</summary>
+<p>Sim. Esse é um dos principais diferenciais da TucheTech. Os dados registrados pela equipe podem ser organizados automaticamente e apresentados em painéis e alertas para a gestão.</p>
+</details>
+<details>
+<summary>Vocês trabalham com os dados do meu ERP?</summary>
+<p>Sim. Integramos dados de ERPs, bancos como SQL Server, PostgreSQL e Oracle, planilhas e APIs em um único lugar, com regras claras para os indicadores.</p>
+</details>
+<details>
+<summary>Quanto tempo leva a primeira entrega?</summary>
+<p>Depende do tamanho do problema, da quantidade de fontes de dados e de como os processos estão organizados. No diagnóstico, definimos o escopo da primeira entrega e um prazo realista antes de começar.</p>
+</details>
+<details>
+<summary>Como funciona o monitoramento em tempo real?</summary>
+<p>Os dados são atualizados automaticamente e os painéis mostram a situação do momento. Quando um indicador sai da meta, um alerta avisa a pessoa responsável.</p>
+</details>
+<details>
+<summary>Vocês atendem empresas de todo o Brasil?</summary>
+<p>Sim. O atendimento é online, com reuniões, acompanhamento e entregas remotas para empresas de qualquer região do país.</p>
+</details>
+<details>
+<summary>Como funciona o diagnóstico gratuito?</summary>
+<p>É uma conversa inicial, sem compromisso, para entender onde os dados vivem, qual processo mais consome tempo e onde a informação se perde. Ao final, indicamos o primeiro passo mais simples: um dashboard, uma automação, um MVP de software ou uma combinação deles.</p>
+</details>
 </div>
 </div>
 </section>
 
-<!-- 9. FAQ -->
-<section id="faq" style="max-width: 880px; margin: 0 auto; padding: 104px 24px">
-<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .12em; color: #34D3B4">DÚVIDAS FREQUENTES</p>
-<h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.15">Perguntas frequentes</h2>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #1F2A3C">
-<details style="border-bottom: 1px solid #1F2A3C; padding: 22px 0">
-<summary style="cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Preciso já ter alguma ferramenta de BI?</summary>
-<p style="margin: 12px 0 0; color: #A3B0C2">Não. Se você já usa Power BI ou Qlik Sense, aproveitamos o que existe. Se ainda não usa, ajudamos a escolher a ferramenta que faz sentido para o seu cenário.</p>
-</details>
-<details style="border-bottom: 1px solid #1F2A3C; padding: 22px 0">
-<summary style="cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Quanto tempo leva o primeiro dashboard?</summary>
-<p style="margin: 12px 0 0; color: #A3B0C2">[PRAZO MÉDIO]. Depende da quantidade de fontes de dados e de como elas estão organizadas, e isso é definido no diagnóstico.</p>
-</details>
-<details style="border-bottom: 1px solid #1F2A3C; padding: 22px 0">
-<summary style="cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Vocês trabalham com os dados do meu ERP?</summary>
-<p style="margin: 12px 0 0; color: #A3B0C2">Sim. Integramos dados de ERPs, bancos como SQL Server, PostgreSQL e Oracle, planilhas e APIs num único lugar.</p>
-</details>
-<details style="border-bottom: 1px solid #1F2A3C; padding: 22px 0">
-<summary style="cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Como funciona o monitoramento em tempo real?</summary>
-<p style="margin: 12px 0 0; color: #A3B0C2">Os dados são atualizados automaticamente e os painéis mostram a situação do momento. Quando um indicador sai da meta, um alerta avisa a pessoa responsável.</p>
-</details>
-<details style="border-bottom: 1px solid #1F2A3C; padding: 22px 0">
-<summary style="cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Atendem empresas de fora de Cuiabá?</summary>
-<p style="margin: 12px 0 0; color: #A3B0C2">[CONFIRMAR: atendimento remoto em todo o Brasil?]</p>
-</details>
-</div>
-</section>
-
-<!-- 10. CTA + CONTATO -->
-<section id="contato" style="border-top: 1px solid #1F2A3C; background: #0D1420">
-<div style="max-width: 760px; margin: 0 auto; padding: 104px 24px; text-align: center">
-<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -0.02em">Vamos descobrir o que seus dados <span style="color: #34D3B4">podem dizer?</span></h2>
-<p style="margin: 0 0 36px; font-size: 19px; color: #A3B0C2">Chama a gente no WhatsApp e conta sua principal dor com dados. A gente responde e marca uma conversa.</p>
-<a href="https://wa.me/5565999023612?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TucheTech%20e%20gostaria%20de%20conversar%20sobre%20dados." target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da TucheTech e gostaria de conversar sobre dados." style="display: inline-flex; align-items: center; gap: 12px; background: #25D366; color: #06231D; font-weight: 600; font-size: 18px; text-decoration: none; padding: 16px 32px; border-radius: 12px; min-height: 56px; box-sizing: border-box">
+<!-- 10. CHAMADA FINAL -->
+<section id="contato" class="alt">
+<div class="wrap" style="max-width: 800px; text-align: center">
+<h2 class="h2" style="margin: 0 auto 20px; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -0.02em">Vamos descobrir qual é o primeiro passo <span style="color: #34D3B4">da sua empresa?</span></h2>
+<p style="margin: 0 auto 36px; font-size: 19px; color: #A3B0C2; max-width: 640px">Conte sua principal dor com dados, processos ou sistemas. A gente conversa, entende o cenário e indica um caminho claro, sem compromisso.</p>
+<a class="btn btn-wa" href="https://wa.me/5565999023612?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TucheTech%20e%20quero%20pedir%20o%20diagn%C3%B3stico%20gratuito.%20Minha%20principal%20dor%20hoje%20%C3%A9%3A%20" target="_blank" rel="noopener" data-wa="Olá, vim pelo site da TucheTech e quero pedir o diagnóstico gratuito. Minha principal dor hoje é: ">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
-Falar no WhatsApp</a>
-<p style="margin: 16px 0 0; font-size: 15px; color: #A3B0C2">(65) 99902-3612</p>
+Pedir diagnóstico gratuito no WhatsApp</a>
+<p style="margin: 16px 0 0; font-size: 15px; color: #A3B0C2">Atendimento online em todo o Brasil.</p>
 </div>
 </section>
 
-<!-- RODAPÉ -->
-<footer style="border-top: 1px solid #1F2A3C">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 15px; color: #A3B0C2">
-<span style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #E8EEF6">
+<!-- 11. RODAPÉ -->
+<footer class="foot" style="border-top: 1px solid #1F2A3C">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 48px">
+<div style="flex: 1 1 320px; max-width: 440px">
+<span class="sg" style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: #E8EEF6">
 <span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 20px"><span style="width: 4px; height: 9px; background: #34D3B4; border-radius: 1px"></span><span style="width: 4px; height: 14px; background: #34D3B4; border-radius: 1px"></span><span style="width: 4px; height: 20px; background: #34D3B4; border-radius: 1px"></span></span>
 TucheTech</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 28px">
-<a href="mailto:adm.tuchetech@gmail.com" style="color: #A3B0C2">adm.tuchetech@gmail.com</a>
-<a href="https://wa.me/5565999023612?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TucheTech." target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da TucheTech." style="color: #A3B0C2">WhatsApp (65) 99902-3612</a>
-<a href="https://linkedin.com/in/fernando-henrique" style="color: #A3B0C2">LinkedIn</a>
-<span>Cuiabá – MT</span>
+<p style="margin: 10px 0 8px; font-weight: 600; color: #E8EEF6">Dados, automação e software sob medida.</p>
+<p style="margin: 0; font-size: 15px; color: #A3B0C2">Dashboards, automações e aplicativos para empresas que querem decidir com dados e trabalhar com menos retrabalho.</p>
 </div>
+<nav aria-label="Rodapé" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<a href="#solucoes">Soluções</a>
+<a href="#metodo">Como funciona</a>
+<a href="#formatos">Formatos</a>
+<a href="#faq">Dúvidas</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #A3B0C2">
+<a href="https://wa.me/5565999023612?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TucheTech." target="_blank" rel="noopener" data-wa="Olá, vim pelo site da TucheTech.">WhatsApp (65) 99902-3612</a>
+<a href="mailto:adm.tuchetech@gmail.com">adm.tuchetech@gmail.com</a>
+<a href="https://www.instagram.com/tuchetech/" target="_blank" rel="noopener">Instagram @tuchetech</a>
+<a href="https://www.linkedin.com/company/145501291/" target="_blank" rel="noopener">LinkedIn</a>
+<span>Atendimento online em todo o Brasil.</span>
+</div>
+</div>
+<p style="margin: 40px 0 0; padding-top: 24px; border-top: 1px solid #1F2A3C; font-size: 14px; color: #8593A8">© 2026 TucheTech. Todos os direitos reservados.</p>
 </div>
 </footer>
 
 <!-- BOTÃO FLUTUANTE WHATSAPP -->
-<a href="https://wa.me/5565999023612?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TucheTech%20e%20gostaria%20de%20conversar%20sobre%20dados." target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da TucheTech e gostaria de conversar sobre dados." aria-label="Falar no WhatsApp" style="position: fixed; right: 20px; bottom: 20px; z-index: 200; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.4)">
+<a href="https://wa.me/5565999023612?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20TucheTech%20e%20quero%20pedir%20o%20diagn%C3%B3stico%20gratuito.%20Minha%20principal%20dor%20hoje%20%C3%A9%3A%20" target="_blank" rel="noopener" data-wa="Olá, vim pelo site da TucheTech e quero pedir o diagnóstico gratuito. Minha principal dor hoje é: " aria-label="Pedir diagnóstico gratuito no WhatsApp" style="position: fixed; right: 20px; bottom: 20px; z-index: 200; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.4)">
 <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.35-.2-3.57.94.95-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.46-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.77 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.05-17.49A11.3 11.3 0 0 0 12.05.67C5.78.67.68 5.77.67 12.04c0 2 .52 3.96 1.52 5.68L.57 23.33l5.74-1.5a11.33 11.33 0 0 0 5.73 1.47h.01c6.27 0 11.37-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
 </a>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8200}}'>
 // Número do WhatsApp: DDI + DDD + número, só dígitos (ex.: 5565912345678)
 const WHATSAPP_NUMERO = "5565999023612";
 
